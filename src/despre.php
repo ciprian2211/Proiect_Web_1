@@ -15,14 +15,21 @@ if (!isset($_SESSION['myemail']) && isset($_COOKIE['remember_user'])) {
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container px-4 px-lg-5">
             <a class="navbar-brand" href="index.php">
-                <svg height="60" width="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <svg height="100" width="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                     <circle r="48" cx="50" cy="50" fill="white" stroke="black" stroke-width="1" />
+                    
                     <image x="20" y="15" width="60" height="60" href="assets/car-logo.svg" />
-                    <text x="50" y="85" fill="black" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">AutoRent</text>
-                </svg>
+                    
+                    <text x="50" y="85" 
+                        fill="black" 
+                        font-family="Arial, sans-serif" 
+                        font-size="12" 
+                        font-weight="bold" 
+                        text-anchor="middle">AutoRent</text>
+                 </svg>
             </a>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">

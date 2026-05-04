@@ -114,7 +114,7 @@
                 <?php 
                 // verificare interogare
                 if (mysqli_num_rows($lista_masini) > 0): 
-                    // Parcurgem fiecare rând din baza de date
+                    // parcurgem fiecare rand din baza de date
                     while ($row = mysqli_fetch_array($lista_masini)): 
                 ?>
                     <div class="col mb-5">

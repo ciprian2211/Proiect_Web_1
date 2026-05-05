@@ -29,7 +29,7 @@
             return mysqli_fetch_array($rezultat);
         }
         public function actualizareMasina($id,$titlu,$descriere,$pret,$disponibilitate,$imagine,$telefon){
-            $id=(int )$id;
+            
             $titlu=htmlspecialchars($titlu);
             $descriere=htmlspecialchars($descriere);
 

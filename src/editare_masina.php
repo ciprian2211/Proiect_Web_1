@@ -12,11 +12,14 @@ require_once 'clase/masini.php';
 $db = new BazaDate();
 $db->connect();
 $masina = new Masina($db);
-
-$id = $_GET['id'];
+$id=isset($_GET['id']) ? (int)$_GET['id'] :0;
 $car = $masina->preluareMasina($id);
-
+if(!$car){
+    header("Location:admin.php");
+    exit();
+}
 if (isset($_POST['update'])) {
+    $id=(int)$_POST['id'];  
     $title = $_POST['titlu'];
     $price = $_POST['pret'];
     $availability = $_POST['disponibilitate'];
@@ -26,19 +29,27 @@ if (isset($_POST['update'])) {
 
     // asta pt incarcare img noua
     if (!empty($_FILES['imagine']['name'])) {
-        if (file_exists($car['imagine'])) { unlink($car['imagine']); } // stergere img veche
-        $target_file = "images/" . md5(uniqid(time())) . "_" . $_FILES['imagine']['name'];
-        move_uploaded_file($_FILES['imagine']['tmp_name'], $target_file);
+        if (file_exists($car['imagine'])) 
+            { 
+                unlink($car['imagine']); //sterge img veche
+            } 
+        $nume_fisier=md5(uniqid(time())) . "_" . $_FILES['imagine']['name'];
+        $target_file = "images/" . $nume_fisier;
+        if(!move_uploaded_file($_FILES['imagine']['tmp_name'], $target_file)){
+            echo "eroare incarcare imagine";
+            exit();
+        }
+        
     }
 
-    if ($masina->actualizareMasina($id, $title, $description, $price, $availability, $phone, $target_file)) {
+    if ($masina->actualizareMasina($id, $title, $description, $price, $availability, $target_file, $phone)) {
         header("Location: admin.php?msg=Actualizare reusita");
         exit();
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <title>Editare Mașină - Admin</title>
